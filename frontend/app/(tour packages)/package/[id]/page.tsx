@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Metadata } from "next";
 
 import SiteShell from "@/components/site/site-shell";
+import { serializeJsonLd } from "@/lib/json-ld";
 import PackageDetail from "./package";
 
 const validateParams = z.object({
@@ -117,7 +118,7 @@ const page = async ({ params }: { params: Promise<{ id: string }> }) => {
       {jsonLd ? (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       ) : null}
       <PackageDetail id={validId.data.id} />

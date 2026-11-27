@@ -4,6 +4,7 @@ import "./globals.css";
 import Providers from "@/lib/tanstack/provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { serializeJsonLd } from "@/lib/json-ld";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -123,7 +124,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: serializeJsonLd({
               "@context": "https://schema.org",
               "@type": "TravelAgency",
               name: "Nepal Horizon",
