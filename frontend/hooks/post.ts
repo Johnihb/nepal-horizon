@@ -76,6 +76,8 @@ export function useDeletePackage(packageId: string) {
     mutationFn: () => deletePackage(packageId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["packagePagination"] });
+      queryClient.removeQueries({ queryKey: ["package", packageId] });
+      queryClient.invalidateQueries({ queryKey: ["bookedPackages"] });
       toast.success("Journey removed.");
     },
     onError: (error) => {

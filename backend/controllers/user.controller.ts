@@ -18,7 +18,9 @@ export const getPackages = async (req: Request, res: Response) => {
       }),
       prisma.package.count(),
     ]);
-    res.set("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
+    // The ledger mutates (admin create/update/delete); a browser cache here
+    // serves deleted journeys for up to 5 minutes after a refetch.
+    res.set("Cache-Control", "no-store");
     res.status(200).json(
       apiResponse(200, {
         packages,
